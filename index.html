@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b25">
+  <meta name="description" content="A beautiful, mobile-friendly guide to the responses of the Roman Catholic Mass.">
+  <title>Mass Companion — Follow the Holy Mass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#20352e;--muted:#75827a;--paper:#f6f5ef;--card:#fffefa;--green:#29483c;--gold:#b58b4a;--line:#e8e5da;--soft:#edf1e9;--shadow:0 12px 34px rgba(32,53,46,.08)}
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.55}
+    button{font:inherit;cursor:pointer}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(246,245,239,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .topinner{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.02em}.mark{width:37px;height:37px;border-radius:12px;background:var(--green);color:#f3e7c9;display:grid;place-items:center;font-family:Georgia,serif;font-size:23px}
+    .brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+    .actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:700}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn:focus-visible,a:focus-visible{outline:3px solid #d5b16b;outline-offset:3px}
+    .hero{background:var(--green);color:#f8f5e9;position:relative;overflow:hidden}
+    .hero:after{content:"✦";position:absolute;right:9%;top:5px;font-size:220px;color:rgba(255,255,255,.045);font-family:Georgia}
+    .hero-inner{max-width:1120px;margin:auto;padding:55px 22px 48px;position:relative;z-index:1}
+    .eyebrow{color:#d8bf8d;text-transform:uppercase;letter-spacing:.2em;font-size:11px;font-weight:700}
+    h1,h2,h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.12}
+    h1{font-size:clamp(38px,6vw,64px);max-width:700px;margin:14px 0}.hero p{max-width:580px;color:#dce4dc;font-size:16px;margin:0}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}.pill{border:1px solid rgba(255,255,255,.22);color:#e9e9dc;border-radius:999px;padding:7px 12px;font-size:12px}
+    .layout{max-width:1120px;margin:30px auto;padding:0 22px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:28px;align-items:start}
+    aside{position:sticky;top:84px}.sidebox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+    .side-title{font-size:10px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin:2px 8px 11px}
+    .nav{display:grid;gap:4px}.nav a{text-decoration:none;color:#52645b;padding:10px 11px;border-radius:10px;font-size:13px;font-weight:600;display:flex;justify-content:space-between}.nav a:hover,.nav a.active{background:var(--soft);color:var(--green)}.nav span{color:#98a198;font-size:11px}
+    .side-note{margin:15px 7px 2px;color:var(--muted);font-size:11px}
+    main{min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.toolbar p{margin:0;color:var(--muted);font-size:13px}
+    .search{width:min(270px,55%);border:1px solid var(--line);background:var(--card);padding:11px 14px;border-radius:12px;color:var(--ink);outline:none}.search:focus{border-color:var(--gold)}
+    .section{margin:0 0 28px;scroll-margin-top:90px}.section-head{display:flex;align-items:end;justify-content:space-between;margin:0 0 13px}.section-head h2{font-size:27px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+    .number{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .cards{display:grid;gap:10px}.item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:17px 18px;box-shadow:0 5px 18px rgba(32,53,46,.035)}
+    .item-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.speaker{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase;font-weight:700}.response-tag{font-size:10px;background:var(--soft);color:var(--green);padding:4px 8px;border-radius:999px;font-weight:700}
+    .prompt{font-size:13px;color:#7a827c;margin:0 0 5px}.response{font-family:'Playfair Display',Georgia,serif;font-size:clamp(18px,2.2vw,22px);line-height:1.4;margin:0;color:var(--green)}
+    .note{font-size:12px;color:var(--muted);margin:8px 0 0}
+    .prayer{white-space:pre-line;font-size:16px;line-height:1.75;color:#43554b;margin:0}.prayer strong{color:var(--green)}
+    .subhead{font-family:'Playfair Display',serif;font-size:19px;margin:19px 0 9px}
+    .callout{background:#f0eadc;border:1px solid #e8dcc5;border-radius:14px;padding:15px 17px;color:#65563d;font-size:13px;margin:12px 0}
+    .followbar{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);z-index:30;background:#1d382e;color:white;border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+    .followbar button{background:transparent;border:0;color:white;border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700}.followbar button:hover{background:rgba(255,255,255,.12)}.followbar .current{color:#e4c990}
+    .progress{height:3px;background:rgba(255,255,255,.2);width:74px;border-radius:4px;overflow:hidden}.progress div{height:100%;width:0;background:#d7b875;transition:width .25s}
+    footer{text-align:center;padding:35px 20px 85px;color:var(--muted);font-size:12px}footer strong{font-family:'Playfair Display',serif;color:var(--green);font-size:17px;font-weight:600}
+    .hidden{display:none!important}.compact .item{padding:12px 15px}.compact .response{font-size:19px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr;margin-top:17px}.layout aside{position:static}.sidebox{padding:11px}.side-title{margin:3px 8px 8px}.nav{display:flex;overflow-x:auto;gap:5px;padding-bottom:2px}.nav a{white-space:nowrap;flex:none;padding:8px 10px}.nav span,.side-note{display:none}.hero-inner{padding:42px 22px 38px}.hero:after{right:-35px;font-size:150px}.section-head h2{font-size:24px}.toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.followbar{width:calc(100% - 24px);justify-content:center}.progress{width:52px}}
+    @media print{.topbar,aside,.toolbar,.followbar,.actions{display:none!important}.hero{background:white;color:var(--green)}.hero p{color:#555}.hero-inner{padding:20px}.layout{display:block;margin:10px auto}.item{break-inside:avoid;box-shadow:none}.section{break-inside:avoid}body{background:white}}
+  </style>
+</head>
+<body>
+<header class="topbar"><div class="topinner">
+  <div class="brand"><div class="mark">✝</div><div>Mass Companion<small>Roman Catholic · Ordinary Form</small></div></div>
+  <div class="actions"><button class="btn" id="textSize">A− / A+</button><button class="btn" onclick="window.print()">Print</button><button class="btn primary" id="startBtn">Follow Mass</button></div>
+</div></header>
+<section class="hero"><div class="hero-inner">
+  <div class="eyebrow">A guide for prayerful participation</div>
+  <h1>Pray the Mass.<br>Follow every response.</h1>
+  <p>A calm, easy-to-follow companion for the congregation. Find each response in the order of the Holy Mass, with the words you will say clearly highlighted.</p>
+  <div class="hero-meta"><span class="pill">✦ Phone-friendly</span><span class="pill">✦ Large, readable responses</span><span class="pill">✦ Sunday & weekday Mass</span></div>
+</div></section>
+<div class="layout">
+  <aside><div class="sidebox">
+    <div class="side-title">Order of Mass</div>
+    <nav class="nav" id="nav">
+      <a href="#intro">Introductory Rites <span>01</span></a>
+      <a href="#word">Liturgy of the Word <span>02</span></a>
+      <a href="#eucharist">Liturgy of the Eucharist <span>03</span></a>
+      <a href="#communion">Communion Rite <span>04</span></a>
+      <a href="#conclusion">Concluding Rites <span>05</span></a>
+      <a href="#quick">Quick Responses <span>06</span></a>
+    </nav>
+    <p class="side-note">The congregation's words are shown in green. Follow the Mass from top to bottom.</p>
+  </div></aside>
+  <main>
+    <div class="toolbar"><p id="status">A guide to the congregation's spoken and sung responses.</p><input class="search" id="search" type="search" placeholder="Search a response…"></div>
+
+    <section class="section" id="intro">
+      <div class="section-head"><div><div class="number">01 · Gathering</div><h2>Introductory Rites</h2><p>We gather as one body and prepare to worship.</p></div></div>
+      <div class="cards">
+        <article class="item"><div class="item-top"><span class="speaker">Priest</span><span class="response-tag">Response</span></div><p class="prompt">In the name of the Father, and of the Son, and of the Holy Spirit.</p><p class="response">Amen.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest</span><span class="response-tag">Response</span></div><p class="prompt">The Lord be with you.</p><p class="response">And with your spirit.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Penitential Act</span><span class="response-tag">Confiteor · Option 1</span></div><p class="prayer">I confess to almighty God, and to you, my brothers and sisters, that I have greatly sinned, in my thoughts and in my words, in what I have done and in what I have failed to do, <strong>through my fault, through my fault, through my most grievous fault.</strong> Therefore I ask blessed Mary ever-Virgin, all the Angels and Saints, and you, my brothers and sisters, to pray for me to the Lord our God.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest</span><span class="response-tag">Response</span></div><p class="prompt">May almighty God have mercy on us, forgive us our sins, and bring us to everlasting life.</p><p class="response">Amen.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Kyrie</span><span class="response-tag">Three invocations</span></div><p class="prayer">Lord, have mercy. <strong>Lord, have mercy.</strong><br>Christ, have mercy. <strong>Christ, have mercy.</strong><br>Lord, have mercy. <strong>Lord, have mercy.</strong></p><p class="note">Depending on the form of the Penitential Act, the Kyrie may be integrated into it.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Gloria</span><span class="response-tag">Sung or spoken</span></div><p class="prayer">Glory to God in the highest, and on earth peace to people of good will. Lord God, heavenly King, O God, almighty Father. We praise you, we bless you, we adore you, we glorify you, we give you thanks for your great glory, Lord Jesus Christ, Only Begotten Son, Lord God, Lamb of God, Son of the Father, you take away the sins of the world, have mercy on us; you take away the sins of the world, receive our prayer; you are seated at the right hand of the Father, have mercy on us. For you alone are the Holy One, you alone are the Lord, you alone are the Most High, Jesus Christ, with the Holy Spirit, in the glory of God the Father. Amen.</p><p class="note">The Gloria is used on Sundays outside Advent and Lent, on solemnities and feasts, and at particular solemn celebrations.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">After the Collect</span><span class="response-tag">Response</span></div><p class="prompt">The priest concludes the Collect prayer.</p><p class="response">Amen.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="word">
+      <div class="section-head"><div><div class="number">02 · Listening</div><h2>Liturgy of the Word</h2><p>We listen to the Scriptures and profess our faith.</p></div></div>
+      <div class="cards">
+        <article class="item"><div class="item-top"><span class="speaker">Reader · First Reading</span><span class="response-tag">Response</span></div><p class="prompt">The word of the Lord.</p><p class="response">Thanks be to God.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Cantor · Responsorial Psalm</span><span class="response-tag">Repeat the refrain</span></div><p class="prompt">The cantor announces the psalm response.</p><p class="response">Repeat the response given by the cantor.</p><p class="note">The refrain changes with the readings of the day.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Reader · Second Reading</span><span class="response-tag">Response</span></div><p class="prompt">The word of the Lord.</p><p class="response">Thanks be to God.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Gospel Acclamation</span><span class="response-tag">Acclamation</span></div><p class="response">Alleluia! Alleluia!</p><p class="note">During Lent, an appropriate acclamation replaces the Alleluia.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Deacon or Priest</span><span class="response-tag">Gospel</span></div><p class="prompt">The Lord be with you.</p><p class="response">And with your spirit.</p><p class="prompt" style="margin-top:13px">A reading from the Holy Gospel according to N.</p><p class="response">Glory to you, O Lord.</p><p class="note">Make a small sign of the cross on your forehead, lips and heart.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Deacon or Priest</span><span class="response-tag">After the Gospel</span></div><p class="prompt">The Gospel of the Lord.</p><p class="response">Praise to you, Lord Jesus Christ.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Profession of Faith</span><span class="response-tag">Nicene Creed</span></div><p class="prayer">I believe in one God, the Father almighty, maker of heaven and earth, of all things visible and invisible.<br><br>I believe in one Lord Jesus Christ, the Only Begotten Son of God, born of the Father before all ages. God from God, Light from Light, true God from true God, begotten, not made, consubstantial with the Father; through him all things were made. For us men and for our salvation he came down from heaven, <strong>and by the Holy Spirit was incarnate of the Virgin Mary, and became man.</strong> For our sake he was crucified under Pontius Pilate, he suffered death and was buried, and rose again on the third day in accordance with the Scriptures. He ascended into heaven and is seated at the right hand of the Father. He will come again in glory to judge the living and the dead and his kingdom will have no end.<br><br>I believe in the Holy Spirit, the Lord, the giver of life, who proceeds from the Father and the Son, who with the Father and the Son is adored and glorified, who has spoken through the prophets.<br><br>I believe in one, holy, catholic and apostolic Church. I confess one Baptism for the forgiveness of sins and I look forward to the resurrection of the dead and the life of the world to come. Amen.</p><p class="note">The Creed is normally professed on Sundays and solemnities. At the words about the Incarnation, bow; on the Solemnities of the Annunciation and Christmas, the prescribed genuflection is made.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Prayer of the Faithful</span><span class="response-tag">Common response</span></div><p class="prompt">After each petition, the lector or deacon invites the response.</p><p class="response">Lord, hear our prayer.</p><p class="note">The response can vary, according to the local form of the petitions.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="eucharist">
+      <div class="section-head"><div><div class="number">03 · Thanksgiving</div><h2>Liturgy of the Eucharist</h2><p>Our gifts are offered, and the Church gives thanks.</p></div></div>
+      <div class="cards">
+        <article class="item"><div class="item-top"><span class="speaker">Priest · Preparation of the Gifts</span><span class="response-tag">Response</span></div><p class="prompt">Pray, brethren, that my sacrifice and yours may be acceptable to God, the almighty Father.</p><p class="response">May the Lord accept the sacrifice at your hands, for the praise and glory of his name, for our good and the good of all his holy Church.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">After Prayer over the Offerings</span><span class="response-tag">Response</span></div><p class="response">Amen.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest · Preface Dialogue</span><span class="response-tag">Three responses</span></div><p class="prompt">The Lord be with you.</p><p class="response">And with your spirit.</p><p class="prompt" style="margin-top:12px">Lift up your hearts.</p><p class="response">We lift them up to the Lord.</p><p class="prompt" style="margin-top:12px">Let us give thanks to the Lord our God.</p><p class="response">It is right and just.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Sanctus</span><span class="response-tag">Holy, Holy, Holy</span></div><p class="response">Holy, Holy, Holy Lord God of hosts. Heaven and earth are full of your glory. Hosanna in the highest. Blessed is he who comes in the name of the Lord. Hosanna in the highest.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Memorial Acclamation</span><span class="response-tag">One of three options</span></div><p class="response">We proclaim your Death, O Lord, and profess your Resurrection until you come again.</p><p class="subhead">Or</p><p class="response">When we eat this Bread and drink this Cup, we proclaim your Death, O Lord, until you come again.</p><p class="subhead">Or</p><p class="response">Save us, Saviour of the world, for by your Cross and Resurrection you have set us free.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest · Doxology</span><span class="response-tag">The Great Amen</span></div><p class="prompt">Through him, and with him, and in him...</p><p class="response">Amen.</p><p class="note">This is the Great Amen, affirming the entire Eucharistic Prayer.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="communion">
+      <div class="section-head"><div><div class="number">04 · Holy Communion</div><h2>Communion Rite</h2><p>We pray as the children of God and prepare to receive Christ.</p></div></div>
+      <div class="cards">
+        <article class="item"><div class="item-top"><span class="speaker">All · The Lord's Prayer</span><span class="response-tag">Our Father</span></div><p class="prayer">Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Doxology</span><span class="response-tag">Response</span></div><p class="prompt">After the priest's embolism:</p><p class="response">For the kingdom, the power and the glory are yours now and for ever.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest</span><span class="response-tag">Response</span></div><p class="prompt">The peace of the Lord be with you always.</p><p class="response">And with your spirit.</p><p class="note">The priest or deacon then invites the congregation to offer one another a sign of peace.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Agnus Dei</span><span class="response-tag">Lamb of God</span></div><p class="response">Lamb of God, you take away the sins of the world, have mercy on us.<br><br>Lamb of God, you take away the sins of the world, have mercy on us.<br><br>Lamb of God, you take away the sins of the world, grant us peace.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">All · Before Communion</span><span class="response-tag">Response</span></div><p class="prompt">Behold the Lamb of God, behold him who takes away the sins of the world. Blessed are those called to the supper of the Lamb.</p><p class="response">Lord, I am not worthy that you should enter under my roof, but only say the word and my soul shall be healed.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Minister of Communion</span><span class="response-tag">At reception</span></div><p class="prompt">The Body of Christ.</p><p class="response">Amen.</p><p class="prompt" style="margin-top:10px">The Blood of Christ.</p><p class="response">Amen.</p><p class="note">The communicant responds “Amen” to whichever form is ministered.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">After Communion · Prayer</span><span class="response-tag">Response</span></div><p class="prompt">Let us pray.</p><p class="response">Amen.</p></article>
+      </div>
+      <div class="callout"><strong>A note on receiving Communion:</strong> The guide is for following the liturgy. Reception of Holy Communion is for Catholics who are properly disposed and meet the Church's requirements. Those who do not receive may remain prayerfully in their place.</div>
+    </section>
+
+    <section class="section" id="conclusion">
+      <div class="section-head"><div><div class="number">05 · Sent forth</div><h2>Concluding Rites</h2><p>We receive the blessing and are sent to live the Gospel.</p></div></div>
+      <div class="cards">
+        <article class="item"><div class="item-top"><span class="speaker">Priest</span><span class="response-tag">Response</span></div><p class="prompt">The Lord be with you.</p><p class="response">And with your spirit.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Priest · Blessing</span><span class="response-tag">Response</span></div><p class="prompt">May almighty God bless you, the Father, and the Son, and the Holy Spirit.</p><p class="response">Amen.</p></article>
+        <article class="item"><div class="item-top"><span class="speaker">Deacon or Priest · Dismissal</span><span class="response-tag">Response</span></div><p class="prompt">Go forth, the Mass is ended. / Go in peace. / Go and announce the Gospel of the Lord. / Go in peace, glorifying the Lord by your life.</p><p class="response">Thanks be to God.</p><p class="note">The dismissal formula may vary. The response remains “Thanks be to God.”</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="quick">
+      <div class="section-head"><div><div class="number">06 · At a glance</div><h2>Quick Responses</h2><p>The most frequently heard responses during Mass.</p></div></div>
+      <div class="cards">
+        <article class="item"><p class="prompt">The Lord be with you.</p><p class="response">And with your spirit.</p></article>
+        <article class="item"><p class="prompt">The word of the Lord.</p><p class="response">Thanks be to God.</p></article>
+        <article class="item"><p class="prompt">A reading from the Holy Gospel according to N.</p><p class="response">Glory to you, O Lord.</p></article>
+        <article class="item"><p class="prompt">The Gospel of the Lord.</p><p class="response">Praise to you, Lord Jesus Christ.</p></article>
+        <article class="item"><p class="prompt">Lift up your hearts.</p><p class="response">We lift them up to the Lord.</p></article>
+        <article class="item"><p class="prompt">Let us give thanks to the Lord our God.</p><p class="response">It is right and just.</p></article>
+        <article class="item"><p class="prompt">The Body of Christ.</p><p class="response">Amen.</p></article>
+        <article class="item"><p class="prompt">Go in peace.</p><p class="response">Thanks be to God.</p></article>
+      </div>
+    </section>
+    <div class="callout"><strong>Liturgical note:</strong> This page follows the Roman Missal's Order of Mass in the English translation. It is a congregational aid, not a substitute for the Missal. Some responses, readings and options vary by day, season, approved translation and local practice. The Responsorial Psalm and Prayer of the Faithful change at each Mass.</div>
+  </main>
+</div>
+<footer><strong>“Do this in memory of me.”</strong><br>May this guide help you participate with attention, reverence and love.<br><br><span>Mass Companion · Roman Catholic Ordinary Form</span></footer>
+<div class="followbar" id="followbar"><button id="prev">← Previous</button><span class="current" id="stepName">Start</span><div class="progress"><div id="progress"></div></div><button id="next">Next →</button><button id="closeFollow" aria-label="Close follow mode">×</button></div>
+<script>
+(() => {
+  const sections = [...document.querySelectorAll('main .section')];
+  const links = [...document.querySelectorAll('.nav a')];
+  const followbar = document.getElementById('followbar');
+  const stepName = document.getElementById('stepName');
+  const progress = document.getElementById('progress');
+  const status = document.getElementById('status');
+  let current = 0;
+  let follow = false;
+  followbar.classList.add('hidden');
+  const names = ['Gathering','The Word','The Eucharist','Communion','Sent Forth','Quick Responses'];
+  function go(index) {
+    current = Math.max(0, Math.min(sections.length - 1, index));
+    sections[current].scrollIntoView({behavior:'smooth', block:'start'});
+    stepName.textContent = `${current+1}/${sections.length} · ${names[current]}`;
+    progress.style.width = `${((current+1)/sections.length)*100}%`;
+    links.forEach((a,i)=>a.classList.toggle('active',i===current));
+  }
+  document.getElementById('startBtn').addEventListener('click',()=>{follow=true;followbar.classList.remove('hidden');go(0);status.textContent='Follow mode is on — use Previous and Next to move through the Mass.';});
+  document.getElementById('next').addEventListener('click',()=>go(current+1));
+  document.getElementById('prev').addEventListener('click',()=>go(current-1));
+  document.getElementById('closeFollow').addEventListener('click',()=>{follow=false;followbar.classList.add('hidden');status.textContent="A guide to the congregation's spoken and sung responses.";});
+  links.forEach((a,i)=>a.addEventListener('click',()=>{current=i;if(follow){stepName.textContent=`${i+1}/${sections.length} · ${names[i]}`;progress.style.width=`${((i+1)/sections.length)*100}%`;}}));
+  document.getElementById('textSize').addEventListener('click',()=>document.body.classList.toggle('compact'));
+  document.getElementById('search').addEventListener('input',e=>{
+    const term=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.item').forEach(item=>item.classList.toggle('hidden',term && !item.textContent.toLowerCase().includes(term)));
+    document.querySelectorAll('.section').forEach(section=>{const visible=[...section.querySelectorAll('.item')].some(item=>!item.classList.contains('hidden'));section.classList.toggle('hidden',term && !visible);});
+  });
+})();
+</script>
+</body></html>

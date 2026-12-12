@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#172b25">
   <meta name="description" content="A beautiful, mobile-friendly guide to the responses of the Roman Catholic Mass.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <title>Mass Companion — Follow the Holy Mass</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +74,7 @@
 <body>
 <header class="topbar"><div class="topinner">
   <div class="brand"><div class="mark">✝</div><div>Mass Companion<small>Roman Catholic · Ordinary Form</small></div></div>
-  <div class="actions"><button class="btn" id="textSize">A− / A+</button><button class="btn" onclick="window.print()">Print</button><button class="btn primary" id="startBtn">Follow Mass</button></div>
+  <div class="actions"><button class="btn hidden" id="installBtn">Install</button><button class="btn" id="textSize">A− / A+</button><button class="btn" onclick="window.print()">Print</button><button class="btn primary" id="startBtn">Follow Mass</button></div>
 </div></header>
 <section class="hero"><div class="hero-inner">
   <div class="eyebrow">A guide for prayerful participation</div>
@@ -205,6 +208,17 @@
     document.querySelectorAll('.item').forEach(item=>item.classList.toggle('hidden',term && !item.textContent.toLowerCase().includes(term)));
     document.querySelectorAll('.section').forEach(section=>{const visible=[...section.querySelectorAll('.item')].some(item=>!item.classList.contains('hidden'));section.classList.toggle('hidden',term && !visible);});
   });
+  // Install to home screen (Android/Chrome) + offline support
+  let deferred = null;
+  const installBtn = document.getElementById('installBtn');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; installBtn.classList.remove('hidden'); });
+  installBtn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt();
+    await deferred.userChoice;
+    deferred = null; installBtn.classList.add('hidden');
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
 })();
 </script>
 </body></html>
